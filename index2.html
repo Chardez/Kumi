@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flor Amarilla</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merienda:wght@800;900&display=swap" rel="stylesheet">
+
+    <style>
+        .fixed-music-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;  
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #ff5e00;
+            border: 2px solid #000;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(255, 94, 0, 0.8);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .fixed-music-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(255, 94, 0, 1);
+        }
+
+        .fixed-music-btn::before {
+            content: "";
+            transition: all 0.3s ease;
+        }
+
+        .fixed-music-btn:not(.playing)::before {
+            width: 0;
+            height: 0;
+            border-left: 18px solid white;
+            border-top: 12px solid transparent;
+            border-bottom: 12px solid transparent;
+            margin-left: 3px;
+        }
+
+        .fixed-music-btn.playing::before {
+            width: 25px;
+            height: 25px;
+            background: 
+                linear-gradient(white, white) left center / 6px 25px no-repeat,
+                linear-gradient(white, white) right center / 6px 25px no-repeat;
+        }
+
+        .fixed-music-btn.playing {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 94, 0, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 94, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 94, 0, 0); }
+        }
+    </style>
+</head>
+<body>
+    <audio id="backgroundMusic">
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+    <button class="fixed-music-btn" id="fixedMusicButton"></button>
+
+   <div class="letras">
+    <div class="texto">
+        <p>
+          Cuando te conocí hace mucho tiempo, tus ojos me hablaron y atrajeron; no sabía el porqué… pero ahora la vida nos juntó. No sé por qué llegó a pasar de esta manera, pero sí es algo muy lindo. Las palabras se quedan chicas para decir lo que siento en mi corazón, pero bueno, sé que existen muchas razones por las cuales no funcionará, pero aun en todas esas razones existe una pequeña por la que decidí arriesgarme… Te quiero mucho.   
+        </p>
+    </div>
+    <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+   </div>
+
+<div class="sunflower">
+        <div class="flower_wrapper">
+            <div class="flower_stem"></div>
+            <div class="flower_center">
+                    <button class="music-btn" id="musicButton"></button>
+            </div>
+            <div class="flower_petal flower_petal-1"></div>
+            <div class="flower_petal flower_petal-2"></div>
+            <div class="flower_petal flower_petal-3"></div>
+            <div class="flower_petal flower_petal-4"></div>
+            <div class="flower_petal flower_petal-5"></div>
+            <div class="flower_petal flower_petal-6"></div>
+            <div class="flower_petal flower_petal-7"></div>
+            <div class="flower_petal flower_petal-8"></div>
+            <div class="flower_petal flower_petal-9"></div>
+            <div class="flower_petal flower_petal-10"></div>
+            <div class="flower_petal flower_petal-11"></div>
+            <div class="flower_petal flower_petal-12"></div>
+
+            <div class="flower_leaf flower_leaf-1"></div>
+            <div class="flower_leaf flower_leaf-2"></div>
+
+            <div class="flower_light flower_light-1"></div>
+            <div class="flower_light flower_light-2"></div>
+            <div class="flower_light flower_light-3"></div>
+            <div class="flower_light flower_light-4"></div>
+            <div class="flower_light flower_light-5"></div>
+            <div class="flower_light flower_light-6"></div>
+            <div class="flower_light flower_light-7"></div>
+            <div class="flower_light flower_light-8"></div>
+        </div>
+    </div>
+
+    <div class="light light-1"></div>
+    <div class="light light-2"></div>
+    <div class="light light-3"></div>
+    <div class="light light-4"></div>
+    <div class="light light-5"></div>
+    <div class="light light-6"></div>
+    <div class="light light-7"></div>
+    <div class="light light-8"></div>
+    <div class="light light-9"></div>
+    <div class="light light-10"></div>
+    <div class="light light-11"></div>
+    <div class="light light-12"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const fixedMusicButton = document.getElementById('fixedMusicButton');
+            const backgroundMusic = document.getElementById('backgroundMusic');
+            
+            backgroundMusic.volume = 0.03;
+
+            fixedMusicButton.addEventListener('click', function() {
+                if (backgroundMusic.paused) {
+                    backgroundMusic.play()
+                        .then(() => {
+                            fixedMusicButton.classList.add('playing');
+                        })
+                        .catch(error => {
+                            console.error("Error al reproducir:", error);
+                        });
+                } else {
+                    backgroundMusic.pause();
+                    fixedMusicButton.classList.remove('playing');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
